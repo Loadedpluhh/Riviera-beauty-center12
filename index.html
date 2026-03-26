@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Referrer-Policy" content="no-referrer">
+<title>Riviera Beauty Center — Moroccan Bath, Nails & Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9973e;
+  --gold-lt:#e2b96a;
+  --gold-pale:#f8f1e4;
+  --gold-deep:#9c7228;
+  --ink:#0e0e0e;
+  --ink2:#1c1c1c;
+  --cream:#faf6ee;
+  --cream2:#f2ead6;
+  --warm:#7a7060;
+  --muted:#a89f90;
+  --white:#fff;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Jost',sans-serif;
+  --gap:clamp(48px,7vw,110px);
+  --r:3px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);color:var(--ink);font-family:var(--sans);
+  font-weight:300;overflow-x:hidden;width:100%;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ── CURSOR ── */
+*{cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3 3 L3 21 L9 15 L13 19 L15 17 L11 13 L21 3 Z" fill="%23c9973e"/></svg>') 0 0,auto !important}
+*:hover{cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3 3 L3 21 L9 15 L13 19 L15 17 L11 13 L21 3 Z" fill="%23c9973e"/></svg>') 0 0,pointer !important}
+
+/* ── MOBILE CURSOR FIX ── */
+@media (pointer: coarse) and (max-width: 1024px) {
+  *, *::before, *::after { cursor: auto !important; }
+  *:hover { cursor: auto !important; }
+}
+
+/* ── SCROLL PROGRESS ── */
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-lt));z-index:9997;transition:width .1s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,68px);transition:all .4s cubic-bezier(.23,1,.32,1)}
+nav.scrolled{background:rgba(250,246,238,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,151,62,.12);box-shadow:0 2px 32px rgba(14,14,14,.05)}
+.nav-logo{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.08em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-logo .dot{color:var(--gold);font-size:22px;line-height:1;margin-top:-2px}
+.nav-center{display:flex;gap:36px;list-style:none;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-center a{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);text-decoration:none;transition:all .3s cubic-bezier(.23,1,.32,1);font-weight:400;position:relative;transform:translateY(0)}
+.nav-center a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s cubic-bezier(.23,1,.32,1);transform-origin:right}
+.nav-center a:hover,.nav-center a.active{color:var(--gold);transform:translateY(-1px)}
+.nav-center a:hover::after,.nav-center a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-book{background:var(--gold);color:#fff !important;padding:10px 26px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;border:none;font-family:var(--sans);font-weight:400;transition:all .3s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;transform:translateY(0);box-shadow:0 2px 8px rgba(201,151,62,.2)}
+.nav-book::before{content:'';position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(201,151,62,.3)}
+.nav-book:hover::before{transform:translateX(0)}
+.nav-book span{position:relative;z-index:1}
+.cart-wrap{position:relative}
+.cart-btn{width:42px;height:42px;border:1px solid rgba(201,151,62,.3);background:transparent;display:flex;align-items:center;justify-content:center;transition:all .3s cubic-bezier(.23,1,.32,1);position:relative;border-radius:50%;transform:translateY(0);box-shadow:0 2px 8px rgba(201,151,62,.1)}
+.cart-btn:hover{border-color:var(--gold);background:var(--gold-pale);transform:translateY(-2px);box-shadow:0 4px 12px rgba(201,151,62,.25)}
+.cart-btn svg{width:17px;height:17px;stroke:var(--warm);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.cart-btn:hover svg{stroke:var(--gold)}
+.cart-badge{position:absolute;top:-3px;right:-3px;background:var(--gold);color:#fff;font-size:9px;font-weight:500;width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--sans)}
+/* cart dropdown */
+.cart-drop{position:absolute;top:54px;right:0;width:330px;max-width:90vw;background:var(--white);border:1px solid rgba(201,151,62,.15);box-shadow:0 24px 64px rgba(14,14,14,.12);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transition:all .3s cubic-bezier(.23,1,.32,1);z-index:600;border-radius:var(--r)}
+.cart-drop.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.cart-drop-head{padding:18px 22px 14px;border-bottom:1px solid rgba(201,151,62,.1);display:flex;justify-content:space-between;align-items:center}
+.cart-drop-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.cart-drop-close{background:none;border:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;border-radius:50%;transition:all .2s}
+.cart-drop-close:hover{background:var(--cream2);color:var(--ink);transform:scale(1.1)}
+.cart-drop-body{max-height:260px;overflow-y:auto;padding:8px 0}
+.cart-drop-item{display:flex;justify-content:space-between;align-items:center;padding:11px 22px;transition:background .2s}
+.cart-drop-item:hover{background:var(--cream)}
+.cdi-name{font-size:13px;color:var(--ink);margin-bottom:2px;font-weight:300}
+.cdi-qty{font-size:10.5px;color:var(--muted);letter-spacing:.05em}
+.cdi-price{font-family:var(--serif);font-size:14px;color:var(--gold)}
+.cart-empty-msg{text-align:center;padding:30px 20px;font-size:13px;color:var(--muted);line-height:1.8}
+.cart-drop-foot{padding:16px 22px;border-top:1px solid rgba(201,151,62,.1);background:var(--cream)}
+.cart-tot-row{display:flex;justify-content:space-between;margin-bottom:14px;align-items:center}
+.cart-tot-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)}
+.cart-tot-num{font-family:var(--serif);font-size:19px;color:var(--gold)}
+.cart-drop-btns{display:flex;gap:8px}
+.cdb{flex:1;padding:10px;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;border:none;font-family:var(--sans);font-weight:400;transition:all .3s cubic-bezier(.23,1,.32,1);border-radius:var(--r);transform:translateY(0)}
+.cdb-primary{background:var(--gold);color:#fff}
+.cdb-primary:hover{background:var(--ink);transform:translateY(-1px);box-shadow:0 2px 8px rgba(14,14,14,.2)}
+.cdb-secondary{background:transparent;color:var(--warm);border:1px solid rgba(201,151,62,.3)}
+.cdb-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px);box-shadow:0 2px 8px rgba(201,151,62,.15)}
+/* ham */
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;transition:all .3s cubic-bezier(.23,1,.32,1);transform:translateY(0)}
+.ham span{display:block;width:20px;height:1px;background:var(--ink);transition:all .35s cubic-bezier(.23,1,.32,1)}
+.ham:hover{transform:scale(1.05)}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+/* mob nav */
+.mob-nav{position:fixed;inset:0;background:var(--ink2);z-index:490;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform:translateX(100%);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.mob-nav.open{transform:none}
+.mob-nav a{font-family:var(--serif);font-size:clamp(26px,5vw,40px);font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:all .3s cubic-bezier(.23,1,.32,1);padding:10px 0;letter-spacing:.04em;transform:translateY(0)}
+.mob-nav a:hover{color:var(--gold-lt);transform:translateX(8px)}
+.mob-nav .mob-sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-top:20px}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:grid;grid-template-columns:52% 48%;position:relative;overflow:hidden}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:100px clamp(18px,5vw,68px) 80px;z-index:2}
+.eyebrow{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:400;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero-title{font-family:var(--serif);font-size:clamp(44px,5.2vw,78px);font-weight:300;line-height:1.08;color:var(--ink);margin-top:22px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{margin-top:22px;font-size:15px;line-height:1.9;color:var(--warm);max-width:400px;font-weight:300}
+.hero-actions{margin-top:40px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:all .3s cubic-bezier(.23,1,.32,1);border:none;font-weight:400;position:relative;overflow:hidden;transform:translateY(0)}
+.btn-gold{background:var(--gold);color:#fff;padding:15px 34px;box-shadow:0 2px 8px rgba(201,151,62,.2)}
+.btn-gold::before{content:'';position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(201,151,62,.35)}
+.btn-gold:hover::before{transform:none}
+.btn-gold span{position:relative;z-index:1}
+.btn-ghost{background:none;color:var(--warm);gap:10px;padding:0;font-size:10px}
+.btn-ghost .arr{transition:transform .25s}
+.btn-ghost:hover{color:var(--gold);transform:translateX(3px)}
+.btn-ghost:hover .arr{transform:translateX(6px)}
+.btn-outline{background:transparent;color:var(--warm);padding:14px 30px;border:1px solid rgba(201,151,62,.4);transform:translateY(0);transition:all .3s cubic-bezier(.23,1,.32,1)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);box-shadow:0 2px 8px rgba(201,151,62,.2)}
+.hero-cats{margin-top:52px;display:flex;gap:10px;flex-wrap:wrap}
+.hcat{display:flex;flex-direction:column;align-items:center;gap:9px;border:none;background:none;padding:0;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.hcat:hover{transform:translateY(-5px)}
+.hcat-ico{width:62px;height:62px;border:1px solid rgba(201,151,62,.25);background:var(--white);display:flex;align-items:center;justify-content:center;transition:all .35s;position:relative;border-radius:50%}
+.hcat-ico::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--gold);transform:scale(0);transition:transform .35s cubic-bezier(.23,1,.32,1);z-index:0}
+.hcat:hover .hcat-ico{border-color:var(--gold);box-shadow:0 10px 28px rgba(201,151,62,.25)}
+.hcat:hover .hcat-ico::before{transform:scale(1)}
+.hcat-ico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;transition:stroke .35s}
+.hcat:hover .hcat-ico svg{stroke:#fff}
+.hcat-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm);font-weight:400;transition:color .25s}
+.hcat:hover .hcat-lbl{color:var(--gold)}
+.hero-r{position:relative;overflow:hidden}
+.hero-r::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,var(--cream) 0%,rgba(250,246,238,.2) 40%,transparent 60%);z-index:1}
+.hero-r img{width:100%;height:100%;object-fit:cover;animation:heroZoom 14s ease-out forwards;filter:sepia(.08) brightness(.97)}
+.hero-badge{position:absolute;bottom:52px;right:-14px;width:118px;height:118px;border-radius:50%;background:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;border:3px solid var(--cream)}
+.hero-badge-n{font-family:var(--serif);font-size:26px;color:var(--gold);line-height:1}
+.hero-badge-s{font-size:7px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2.2s ease-in-out infinite}
+.hero-scroll-lbl{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+/* ── MARQUEE ── */
+.marquee{background:var(--gold);padding:12px 0;overflow:hidden;display:flex}
+.mq-inner{display:flex;white-space:nowrap;animation:marquee 30s linear infinite}
+.mq-item{font-family:var(--serif);font-size:14px;font-style:italic;color:rgba(255,255,255,.9);padding:0 28px;display:flex;align-items:center;gap:12px}
+.mq-sep{width:3px;height:3px;background:rgba(255,255,255,.4);border-radius:50%;flex-shrink:0}
+
+/* ── SECTIONS ── */
+.sec{padding:var(--gap) clamp(18px,5vw,68px)}
+.sec-dark{background:var(--ink2)}
+.sec-tint{background:var(--cream2)}
+.sec-head{text-align:center;margin-bottom:64px}
+.sec-eyebrow{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:400;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';width:24px;height:1px;background:var(--gold);opacity:.6}
+.sec-title{font-family:var(--serif);font-size:clamp(30px,3.8vw,52px);font-weight:300;line-height:1.1;color:var(--ink)}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-title-w{color:#fff}
+.sec-rule{width:32px;height:1px;background:var(--gold);margin:20px auto 0}
+.body-text{font-size:15px;line-height:1.95;color:var(--warm);font-weight:300}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.img-stack{position:relative}
+.img-main{width:100%;aspect-ratio:4/5;object-fit:cover;filter:sepia(.06)}
+.img-accent{position:absolute;bottom:-24px;right:-24px;width:52%;aspect-ratio:4/3;object-fit:cover;border:6px solid var(--cream);filter:sepia(.06);box-shadow:0 12px 40px rgba(14,14,14,.1)}
+.about-r .eyebrow{justify-content:flex-start;margin-bottom:16px}
+.about-r .eyebrow::before{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.stat{padding-left:16px;border-left:1px solid rgba(201,151,62,.3)}
+.stat-n{font-family:var(--serif);font-size:36px;font-weight:300;color:var(--gold);line-height:1}
+.stat-l{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:400}
+
+/* ── SERVICE CARDS ── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05)}
+.svc-card{background:var(--ink2);padding:44px 32px;cursor:none;transition:background .35s;position:relative;overflow:hidden}
+.svc-card:hover{background:#212121}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-lt));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-n{font-family:var(--serif);font-size:52px;font-weight:300;color:rgba(201,151,62,.1);line-height:1;margin-bottom:16px;transition:color .3s}
+.svc-card:hover .svc-n{color:rgba(201,151,62,.25)}
+.svc-ico{width:44px;height:44px;border:1px solid rgba(201,151,62,.25);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:all .35s;border-radius:var(--r)}
+.svc-card:hover .svc-ico{background:var(--gold);border-color:var(--gold)}
+.svc-ico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.svc-card:hover .svc-ico svg{stroke:#fff}
+.svc-name{font-family:var(--serif);font-size:23px;color:#fff;margin-bottom:10px;font-weight:300}
+.svc-desc{font-size:13px;line-height:1.85;color:rgba(255,255,255,.38);margin-bottom:26px;font-weight:300}
+.svc-link{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;background:none;border:none;cursor:none;font-family:var(--sans);font-weight:400;transition:gap .25s}
+.svc-card:hover .svc-link{gap:14px}
+
+/* ── PRICE PAGE ── */
+.price-page{padding:var(--gap) clamp(18px,5vw,68px)}
+.price-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:52px}
+.price-tab{padding:10px 22px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(201,151,62,.25);background:transparent;color:var(--warm);cursor:none;font-family:var(--sans);transition:all .25s;font-weight:400;border-radius:var(--r)}
+.price-tab.active,.price-tab:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.price-group{display:none}
+.price-group.active{display:block}
+.price-section-title{font-family:var(--serif);font-size:22px;font-weight:300;margin-bottom:24px;color:var(--ink)}
+.price-tbl{width:100%;border-collapse:collapse}
+.price-tbl thead tr{border-bottom:1px solid rgba(201,151,62,.2)}
+.price-tbl th{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:12px 16px;text-align:left;font-weight:400}
+.price-tbl td{padding:15px 16px;font-size:14px;color:var(--ink);border-bottom:1px solid rgba(201,151,62,.07);line-height:1.5;font-weight:300;vertical-align:middle}
+.price-tbl td:last-child{text-align:right;font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:300;white-space:nowrap}
+.price-tbl tbody tr{transition:background .2s}
+.price-tbl tbody tr:hover td{background:rgba(201,151,62,.04)}
+.price-sub{font-size:12px;color:var(--muted);display:block;margin-top:2px;font-weight:300}
+.add-btn{font-size:9px;letter-spacing:.15em;text-transform:uppercase;background:transparent;color:var(--gold);border:1px solid rgba(201,151,62,.4);padding:6px 14px;cursor:none;font-family:var(--sans);transition:all .22s;margin-left:10px;white-space:nowrap;font-weight:400;border-radius:var(--r);vertical-align:middle}
+.add-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+/* ── LOCATIONS ── */
+.loc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.loc-card{background:var(--white);padding:36px 30px;border:1px solid rgba(201,151,62,.12);position:relative;overflow:hidden;transition:all .4s cubic-bezier(.23,1,.32,1);border-radius:var(--r)}
+.loc-card:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(14,14,14,.08);border-color:rgba(201,151,62,.3)}
+.loc-tag{position:absolute;top:0;right:0;background:var(--gold);color:#fff;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;padding:7px 16px;font-weight:400}
+.loc-city{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:400}
+.loc-name{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.loc-desc{font-size:13px;color:var(--warm);margin-bottom:22px;line-height:1.75;font-weight:300}
+.loc-rule{width:26px;height:1px;background:var(--gold);margin:18px 0}
+.loc-detail{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.loc-detail svg{width:14px;height:14px;stroke:var(--gold);flex-shrink:0;margin-top:2px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.loc-detail span{font-size:13px;color:var(--warm);line-height:1.6;font-weight:300}
+.loc-detail a{color:var(--gold);text-decoration:none}
+.loc-actions{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* ── REVIEWS ── */
+.reviews-container{background:var(--ink2);padding:80px clamp(18px,5vw,68px);overflow:hidden;position:relative}
+.reviews-marquee{display:flex;animation:reviewsScroll 40s linear infinite}
+.reviews-track{display:flex;gap:24px;padding:0 12px;min-width:max-content}
+.rev-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:32px 28px;transition:border-color .35s;border-radius:var(--r);min-width:380px;flex-shrink:0}
+.rev-card:hover{border-color:rgba(201,151,62,.25)}
+.stars{display:flex;gap:3px;margin-bottom:18px}
+.star-ico{width:14px;height:14px;fill:var(--gold)}
+.rev-text{font-family:var(--serif);font-size:16px;font-style:italic;color:rgba(255,255,255,.72);line-height:1.7;margin-bottom:22px;font-weight:300}
+.rev-meta{display:flex;align-items:center;gap:12px}
+.rev-av{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0}
+.rev-name{font-size:14px;font-weight:400;color:rgba(255,255,255,.9)}
+.rev-date{font-size:11px;color:rgba(255,255,255,.28)}
+@keyframes reviewsScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── BOOKING ── */
+.booking-wrap{max-width:660px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fg.full{grid-column:1/-1}
+label{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400}
+input,select,textarea{width:100%;padding:13px 16px;border:1px solid rgba(201,151,62,.22);background:var(--white);font-family:var(--sans);font-size:14px;color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none;font-weight:300;border-radius:var(--r)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,62,.1)}
+textarea{resize:vertical;min-height:100px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23c9973e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-note{font-size:12px;color:var(--muted);margin-bottom:22px;line-height:1.75;font-weight:300}
+/* cart summary in booking */
+.bk-cart{background:var(--cream2);padding:22px 24px;margin-bottom:24px;border:1px solid rgba(201,151,62,.18);border-radius:var(--r)}
+.bk-cart-title{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:400}
+.bk-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(201,151,62,.1);font-size:13px}
+.bk-item:last-child{border-bottom:none}
+.bk-item-name{color:var(--ink);font-weight:300}
+.bk-item-price{font-family:var(--serif);font-size:15px;color:var(--gold)}
+.bk-item-rm{background:none;border:none;cursor:none;color:var(--muted);font-size:16px;padding:0 5px;line-height:1;transition:color .2s}
+.bk-item-rm:hover{color:#c0392b}
+.bk-total{display:flex;justify-content:space-between;padding-top:12px;font-size:14px;font-weight:400}
+.bk-total-amt{font-family:var(--serif);font-size:19px;color:var(--gold)}
+.form-err{display:none;background:#fef2f2;border-left:3px solid #e74c3c;padding:12px 16px;margin-bottom:18px;font-size:12.5px;color:#c0392b;border-radius:var(--r)}
+.success-msg{display:none;text-align:center;padding:48px 20px}
+.success-ico{font-size:44px;color:var(--gold);margin-bottom:16px}
+.success-msg h3{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--ink);margin-bottom:12px}
+.success-msg p{font-size:14px;color:var(--warm);line-height:1.85;margin-bottom:28px;max-width:420px;margin-left:auto;margin-right:auto;font-weight:300}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:72px clamp(18px,5vw,68px) 32px}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+.ft-logo{font-family:var(--serif);font-size:22px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:5px}
+.ft-logo .dot{color:var(--gold)}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.28);line-height:1.95;margin-bottom:22px;font-weight:300}
+.ft-socials{display:flex;gap:8px}
+.ft-soc{width:32px;height:32px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.28);text-decoration:none;font-size:11px;font-weight:500;transition:all .25s;cursor:none;border-radius:50%}
+.ft-soc:hover{border-color:var(--gold);color:var(--gold)}
+.ft-col h4{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:400}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ft-col a{font-size:13px;color:rgba(255,255,255,.28);text-decoration:none;cursor:none;transition:color .25s;font-weight:300}
+.ft-col a:hover{color:rgba(255,255,255,.8)}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ft-copy{font-size:11.5px;color:rgba(255,255,255,.18);letter-spacing:.05em;font-weight:300}
+
+/* ── CTA SECTION ── */
+.cta-sec{position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--gap) clamp(18px,5vw,68px)}
+.cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.15) brightness(.28)}
+.cta-content{position:relative;z-index:2;max-width:620px}
+
+/* ── WA FLOAT ── */
+.wa-float{position:fixed;bottom:28px;right:28px;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:200;box-shadow:0 6px 24px rgba(37,211,102,.3);transition:transform .25s,box-shadow .25s;text-decoration:none;cursor:none}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.4)}
+.wa-float svg{width:24px;height:24px}
+
+/* ── BACK TOP ── */
+#back-top{position:fixed;bottom:88px;right:30px;width:36px;height:36px;background:var(--ink2);border:none;display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;transform:translateY(8px);transition:all .3s cubic-bezier(.23,1,.32,1);border-radius:50%;box-shadow:0 2px 8px rgba(14,14,14,.2)}
+#back-top.show:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(14,14,14,.3)}
+#back-top.show{opacity:1;transform:translateY(0)}
+
+/* ── DIVIDER ORNAMENT ── */
+.ornament{text-align:center;padding:0;display:flex;align-items:center;justify-content:center;gap:16px;color:rgba(201,151,62,.35);font-size:18px;margin:40px 0}
+.ornament::before,.ornament::after{content:'';flex:1;height:1px;background:rgba(201,151,62,.15)}
+
+/* ── PRICE NOTE ── */
+.price-note{margin-top:40px;background:var(--cream2);padding:18px 22px;border-left:2px solid var(--gold);border-radius:0 var(--r) var(--r) 0;font-size:13px;color:var(--warm);line-height:1.8;font-weight:300}
+.price-note strong{color:var(--ink);font-weight:400}
+
+/* ── REVEALS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ── EMPTY CART MSG ── */
+.empty-cart-bk{font-size:13px;color:var(--muted);text-align:center;padding:8px 0;font-weight:300}
+
+/* ── KEYFRAMES ── */
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes marquee{from{transform:none}to{transform:translateX(-50%)}}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes popBadge{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){
+  .container{padding:0 2rem}
+  .hero-l{padding:100px 2rem 80px}
+}
+@media(max-width:900px){
+  .nav-center{display:none}
+  .ham{display:flex}
+  .hero{grid-template-columns:1fr}
+  .hero-r{min-height:55vw;max-height:60vh}
+  .hero-r::before{background:linear-gradient(180deg,var(--cream) 0%,rgba(250,246,238,.1) 30%,transparent 60%)}
+  .about-grid{grid-template-columns:1fr}
+  .img-accent{display:none}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .hero-l{padding:100px 1.5rem 80px}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  .hero-l{padding:80px 1.5rem 60px}
+  .sec{padding:var(--gap) 1.5rem}
+  .hero-title{font-size:clamp(32px,8vw,56px)}
+  .hero-sub{font-size:14px;max-width:100%}
+  .hero-actions{flex-direction:column;gap:1rem;align-items:flex-start}
+  .btn-gold, .btn-ghost{width:100%;justify-content:center}
+  .hero-cats{gap:8px}
+  .hcat-ico{width:52px;height:52px}
+  .hcat-ico svg{width:18px;height:18px}
+  .hcat-lbl{font-size:8px}
+  .svc-grid{grid-template-columns:1fr}
+  .loc-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .fg.full{grid-column:1}
+  .ft-top{grid-template-columns:1fr}
+  .hero-badge{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .ft-bottom{flex-direction:column;text-align:center}
+  .cart-drop{width:300px;right:-15px}
+  .cart-drop-item{padding:8px 15px}
+  .cdi-name{font-size:12px}
+  .cdi-price{font-size:13px}
+}
+@media(max-width:600px){
+  nav{padding:0 1rem;height:64px}
+  .hero-l{padding:70px 1rem 50px}
+  .sec{padding:3rem 1rem}
+  .hero-title{font-size:clamp(28px,7vw,48px)}
+  .hero-sub{font-size:13px}
+  .nav-logo{font-size:16px}
+  .nav-book{padding:8px 20px;font-size:8px}
+  .cart-btn{width:38px;height:38px}
+  .cart-btn svg{width:15px;height:15px}
+  .cart-drop{width:290px;right:-20px;top:50px}
+  .cart-drop-head{padding:15px 18px 12px}
+  .cart-drop-body{max-height:200px}
+  .cart-drop-item{padding:10px 18px}
+  .cdi-name{font-size:11px}
+  .cdi-qty{font-size:9px}
+  .cdi-price{font-size:12px}
+  .cart-drop-foot{padding:12px 18px}
+  .cdb{padding:8px;font-size:8px}
+  .sec-title{font-size:clamp(24px,6vw,42px)}
+  .sec-sub{font-size:14px}
+  .card{padding:2rem 1.5rem}
+  .svc-card{padding:2rem 1.5rem}
+  .svc-name{font-size:20px}
+  .svc-desc{font-size:12px}
+  .loc-card{padding:2rem 1.5rem}
+  .loc-name{font-size:20px}
+  .loc-desc{font-size:12px}
+  .stat-n{font-size:28px}
+  .form-grid{gap:1rem}
+  input,select,textarea{padding:12px 14px;font-size:14px}
+}
+@media(max-width:480px){
+  nav{height:60px}
+  .hero-l{padding:60px 1rem 40px}
+  .sec{padding:2.5rem 1rem}
+  .hero-title{font-size:clamp(24px,6vw,40px)}
+  .hero-sub{font-size:12px}
+  .nav-logo{font-size:14px}
+  .nav-book{padding:6px 16px;font-size:7px}
+  .cart-btn{width:34px;height:34px}
+  .cart-btn svg{width:14px;height:14px}
+  .cart-drop{width:280px;max-width:85vw;right:-25px;top:48px}
+  .cart-drop-head{padding:12px 15px 10px}
+  .cart-drop-title{font-size:9px}
+  .cart-drop-body{max-height:180px}
+  .cart-drop-item{padding:8px 15px}
+  .cdi-name{font-size:10px}
+  .cdi-qty{font-size:8px}
+  .cdi-price{font-size:11px}
+  .cart-drop-foot{padding:10px 15px}
+  .cdb{padding:6px;font-size:7px}
+  .hcat-ico{width:46px;height:46px}
+  .hcat-ico svg{width:16px;height:16px}
+  .hcat-lbl{font-size:7.5px;letter-spacing:.12em}
+  .hero-cats{gap:6px}
+  .sec-title{font-size:clamp(20px,5vw,36px)}
+  .sec-sub{font-size:12px}
+  .card{padding:1.5rem 1rem}
+  .svc-card{padding:1.5rem 1rem}
+  .svc-name{font-size:18px}
+  .svc-desc{font-size:11px}
+  .loc-card{padding:1.5rem 1rem}
+  .loc-name{font-size:18px}
+  .loc-desc{font-size:11px}
+  .stat-n{font-size:24px}
+  .stat-l{font-size:8px}
+  input,select,textarea{padding:10px 12px;font-size:13px}
+  textarea{min-height:80px}
+}
+
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--cream2);border-radius:6px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold-deep),var(--gold),var(--gold-lt));border-radius:6px;border:2px solid var(--cream2);transition:all .3s}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--ink),var(--gold-deep),var(--gold))}
+::-webkit-scrollbar-corner{background:var(--cream2)}
+/* Firefox scrollbar */
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--cream2)}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a class="nav-logo" onclick="showPage('home')" style="cursor:none">RIVIERA<span class="dot">.</span></a>
+  <ul class="nav-center">
+    <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+    <li><a onclick="showPage('services')" data-page="services">Services & Prices</a></li>
+    <li><a onclick="showPage('locations')" data-page="locations">Locations</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="cart-wrap">
+      <button class="cart-btn" onclick="toggleCart()">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <div class="cart-drop" id="cartDrop">
+        <div class="cart-drop-head">
+          <span class="cart-drop-title">Your Selection</span>
+          <button class="cart-drop-close" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-drop-body" id="cartDropBody">
+          <div class="cart-empty-msg">Your cart is empty</div>
+        </div>
+        <div id="cartDropFoot" style="display:none">
+          <div class="cart-drop-foot">
+            <div class="cart-tot-row">
+              <span class="cart-tot-lbl">Estimated Total</span>
+              <span class="cart-tot-num" id="cartDropTot">د.إ 0</span>
+            </div>
+            <div class="cart-drop-btns">
+              <button class="cdb cdb-secondary" onclick="toggleCart()">Continue</button>
+              <button class="cdb cdb-primary" onclick="showPage('booking');toggleCart()">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="nav-book btn" onclick="showPage('booking')"><span>Book Now</span></button>
+    <button class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── MOBILE NAV ── -->
+<div class="mob-nav" id="mobNav">
+  <a onclick="showPage('home');closeMob()">Home</a>
+  <a onclick="showPage('services');closeMob()">Services & Prices</a>
+  <a onclick="showPage('locations');closeMob()">Locations</a>
+  <a onclick="showPage('booking');closeMob()" style="color:var(--gold-lt)">Book Now</a>
+  <span class="mob-sub">+971 50 432 0216</span>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div class="page active" id="pg-home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <p class="eyebrow" style="animation:fadeUp .8s forwards .1s;opacity:0">Ras Al Khaimah & Fujairah · Women's Sanctuary</p>
+    <h1 class="hero-title" style="animation:fadeUp .8s forwards .3s;opacity:0">The Art of<br><em>Rejuvenation</em><br>Awaits You</h1>
+    <p class="hero-sub" style="animation:fadeUp .8s forwards .5s;opacity:0">An exquisite sanctuary crafted for the complete renewal of the modern woman — where ancient Moroccan ritual meets contemporary luxury.</p>
+    <div class="hero-actions" style="animation:fadeUp .8s forwards .7s;opacity:0">
+      <button class="btn btn-gold" onclick="showPage('booking')"><span>Reserve Your Visit</span></button>
+      <button class="btn btn-ghost" onclick="showPage('services')">Explore Services <span class="arr">→</span></button>
+    </div>
+    <div class="hero-cats" style="animation:fadeUp .8s forwards .9s;opacity:0">
+      <button class="hcat" onclick="showPage('services');setTab('face')">
+        <div class="hcat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c.5-3 3.5-5 7-5s6.5 2 7 5"/></svg></div>
+        <span class="hcat-lbl">Face</span>
+      </button>
+      <button class="hcat" onclick="showPage('services');setTab('body')">
+        <div class="hcat-ico"><svg viewBox="0 0 24 24"><path d="M12 2c-3 3-4 7-4 10s1.5 7 4 10"/><path d="M12 2c3 3 4 7 4 10s-1.5 7-4 10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+        <span class="hcat-lbl">Body</span>
+      </button>
+      <button class="hcat" onclick="showPage('services');setTab('nails')">
+        <div class="hcat-ico"><svg viewBox="0 0 24 24"><path d="M7 4h10l2 8H5L7 4z"/><rect x="4" y="12" width="16" height="8" rx="1"/><line x1="12" y1="12" x2="12" y2="20"/></svg></div>
+        <span class="hcat-lbl">Nails</span>
+      </button>
+      <button class="hcat" onclick="showPage('services');setTab('hair')">
+        <div class="hcat-ico"><svg viewBox="0 0 24 24"><path d="M4 4c2 0 6 3 6 9s3 7 8 7"/><path d="M4 20c2 0 6-3 6-9"/></svg></div>
+        <span class="hcat-lbl">Hair</span>
+      </button>
+      <button class="hcat" onclick="showPage('services');setTab('wax')">
+        <div class="hcat-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <span class="hcat-lbl">Wax</span>
+      </button>
+      <button class="hcat" onclick="showPage('services');setTab('bath')">
+        <div class="hcat-ico"><svg viewBox="0 0 24 24"><path d="M2 17h20v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2z"/><path d="M2 17V9a1 1 0 011-1h4V6a3 3 0 016 0v2h4a1 1 0 011 1v8"/></svg></div>
+        <span class="hcat-lbl">Bath</span>
+      </button>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1400&q=80" alt="Spa treatment">
+    <div class="hero-badge" style="animation:popBadge .6s forwards 1.2s;opacity:0">
+      <span class="hero-badge-n">1273+</span>
+      <span class="hero-badge-s">5★ Reviews</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mq-inner">
+    <div class="mq-item">Moroccan Bath<span class="mq-sep"></span></div>
+    <div class="mq-item">Facial Treatments<span class="mq-sep"></span></div>
+    <div class="mq-item">Nail Artistry<span class="mq-sep"></span></div>
+    <div class="mq-item">Hair Services<span class="mq-sep"></span></div>
+    <div class="mq-item">Body Massages<span class="mq-sep"></span></div>
+    <div class="mq-item">Wax & Threading<span class="mq-sep"></span></div>
+    <div class="mq-item">Bridal Makeup<span class="mq-sep"></span></div>
+    <div class="mq-item">Moroccan Bath<span class="mq-sep"></span></div>
+    <div class="mq-item">Facial Treatments<span class="mq-sep"></span></div>
+    <div class="mq-item">Nail Artistry<span class="mq-sep"></span></div>
+    <div class="mq-item">Hair Services<span class="mq-sep"></span></div>
+    <div class="mq-item">Body Massages<span class="mq-sep"></span></div>
+    <div class="mq-item">Wax & Threading<span class="mq-sep"></span></div>
+    <div class="mq-item">Bridal Makeup<span class="mq-sep"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec">
+  <div class="about-grid">
+    <div class="img-stack reveal">
+      <img class="img-main" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80" alt="Spa interior">
+      <img class="img-accent" src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=500&q=80" alt="Beauty treatment">
+    </div>
+    <div class="about-r">
+      <p class="eyebrow reveal">Our Story</p>
+      <h2 class="sec-title reveal" style="margin-top:6px">A Flourish of Treatments<br>for <em>Every You</em></h2>
+      <div class="sec-rule" style="margin-left:0;margin-top:22px" class="reveal"></div>
+      <p class="body-text reveal" style="margin-top:22px">At Riviera Beauty Center, we believe that every woman is a masterpiece deserving of a personalized approach to wellness. We offer a diverse symphony of treatments designed to address each woman's individual needs.</p>
+      <p class="body-text reveal d1" style="margin-top:14px">From deeply nourishing facials to invigorating body polishes, expert Moroccan Bath rituals to precision nail artistry — amidst a calming ambiance infused with soothing music and the gentle scent of essential oils.</p>
+      <div class="stats reveal d2">
+        <div class="stat"><div class="stat-n">1273+</div><div class="stat-l">Happy Reviews</div></div>
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Locations</div></div>
+        <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Treatments</div></div>
+      </div>
+      <div style="margin-top:32px" class="reveal d3">
+        <button class="btn btn-gold" onclick="showPage('booking')"><span>Book An Appointment</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="sec sec-dark" style="padding-bottom:0">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow" style="color:var(--gold-lt)">What We Offer</p>
+    <h2 class="sec-title sec-title-w">Our <em>Signature</em> Services</h2>
+  </div>
+</section>
+<div class="svc-grid" style="margin:0">
+  <div class="svc-card reveal" onclick="showPage('services');setTab('face')">
+    <div class="svc-n">01</div>
+    <div class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c.5-3 3.5-5 7-5s6.5 2 7 5"/></svg></div>
+    <div class="svc-name">Face & Makeup</div>
+    <p class="svc-desc">Personalized facials — HydraClean (د.إ 250), Hydradermie Double Ionisation (د.إ 350), Age Summum, Deluxe. Full makeup & bridal services.</p>
+    <button class="svc-link">View Prices →</button>
+  </div>
+  <div class="svc-card reveal d1" onclick="showPage('services');setTab('body')">
+    <div class="svc-n">02</div>
+    <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 2c-3 3-4 7-4 10s1.5 7 4 10"/><path d="M12 2c3 3 4 7 4 10s-1.5 7-4 10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+    <div class="svc-name">Body & Massage</div>
+    <p class="svc-desc">Swedish, Deep Tissue, Hot Stone, Slimming from د.إ 150. Body Whitening Scrub & complete Moroccan Hammam experiences.</p>
+    <button class="svc-link">View Prices →</button>
+  </div>
+  <div class="svc-card reveal d2" onclick="showPage('services');setTab('nails')">
+    <div class="svc-n">03</div>
+    <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M7 4h10l2 8H5L7 4z"/><rect x="4" y="12" width="16" height="8" rx="1"/><line x1="12" y1="12" x2="12" y2="20"/></svg></div>
+    <div class="svc-name">Nail Artistry</div>
+    <p class="svc-desc">Manicure & pedicure in simple, gel, and paraffin. Nail art, extensions, O.P.I & Bandi products. Mani+Pedi combos available.</p>
+    <button class="svc-link">View Prices →</button>
+  </div>
+  <div class="svc-card reveal d3" onclick="showPage('services');setTab('hair')">
+    <div class="svc-n">04</div>
+    <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 4c2 0 6 3 6 9s3 7 8 7"/><path d="M4 20c2 0 6-3 6-9"/></svg></div>
+    <div class="svc-name">Hair</div>
+    <p class="svc-desc">Ladies cut د.إ 50, blowdry from د.إ 60, full color from د.إ 150, highlights from د.إ 250. Keratin treatments from د.إ 1,500.</p>
+    <button class="svc-link">View Prices →</button>
+  </div>
+  <div class="svc-card reveal d4" onclick="showPage('services');setTab('wax')">
+    <div class="svc-n">05</div>
+    <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+    <div class="svc-name">Wax & Thread</div>
+    <p class="svc-desc">Eyebrow threading from د.إ 20. Full face from د.إ 45. Full body wax د.إ 350. Precise results using Rica premium wax.</p>
+    <button class="svc-link">View Prices →</button>
+  </div>
+  <div class="svc-card reveal d5" onclick="showPage('services');setTab('bath')" style="background:rgba(201,151,62,.06);border:1px solid rgba(201,151,62,.18)">
+    <div class="svc-n" style="color:rgba(201,151,62,.25)">✦</div>
+    <div class="svc-ico" style="border-color:rgba(201,151,62,.4)"><svg viewBox="0 0 24 24"><path d="M2 17h20v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2z"/><path d="M2 17V9a1 1 0 011-1h4V6a3 3 0 016 0v2h4a1 1 0 011 1v8"/></svg></div>
+    <div class="svc-name">Moroccan Bath</div>
+    <p class="svc-desc">Authentic Hammam. Normal (د.إ 120), Special (د.إ 250), Zahrazat Rose (د.إ 270), Casablanca (د.إ 300), Maleki Royal (د.إ 350).</p>
+    <button class="svc-link">View Prices →</button>
+  </div>
+</div>
+<div class="sec sec-dark" style="padding-top:48px">
+  <div style="text-align:center">
+    <button class="btn btn-outline" onclick="showPage('services')" style="color:rgba(255,255,255,.6);border-color:rgba(201,151,62,.3);padding:14px 42px;font-size:9.5px"><span>View Full Price Menu →</span></button>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="sec sec-dark" style="padding-top:0">
+  <div class="sec-head reveal">
+    <p class="sec-eyebrow" style="color:var(--gold-lt)">Client Voices</p>
+    <h2 class="sec-title sec-title-w">What Our Clients <em>Say</em></h2>
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px">
+      <div class="stars">
+        <svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg>
+  </div>
+  <div class="reviews-marquee">
+    <div class="reviews-track">
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Best service and prices. I love their facial and hair treatments — every visit is a true luxury escape."</p>
+        <div class="rev-meta"><div class="rev-av">KH</div><div><div class="rev-name">Khadije Hamad</div><div class="rev-date">April 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Claris and Analyn are the best for nails. Highly recommend — the attention to detail is outstanding."</p>
+        <div class="rev-meta"><div class="rev-av">FA</div><div><div class="rev-name">Farah Al Wazeri</div><div class="rev-date">May 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"المكان ممتاز ونظيف ومعاملتهم ممتازة — the place is excellent, clean, and the staff are wonderful."</p>
+        <div class="rev-meta"><div class="rev-av">SM</div><div><div class="rev-name">Shaikha Mubarak</div><div class="rev-date">June 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"الخدمة ممتازة — شكرا سعدية و دارليت. Exceptional service from the whole team!"</p>
+        <div class="rev-meta"><div class="rev-av">MA</div><div><div class="rev-name">Manal Aln3emi</div><div class="rev-date">June 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"The Moroccan Bath experience was truly divine — I've never felt so refreshed. Will absolutely return!"</p>
+        <div class="rev-meta"><div class="rev-av">NH</div><div><div class="rev-name">Noura Hassan</div><div class="rev-date">March 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Amazing nail art by the team here. The atmosphere is so relaxing, like a proper luxury spa. Love it!"</p>
+        <div class="rev-meta"><div class="rev-av">RA</div><div><div class="rev-name">Reem Al Mansouri</div><div class="rev-date">February 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"This was the most incredible spa experience I've ever had. The treatments were incredible and fairly priced. Your therapists are amazing people."</p>
+        <div class="rev-meta"><div class="rev-av">JM</div><div><div class="rev-name">James Mitchell</div><div class="rev-date">October 2024 · Client</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Walking through the doors at Riviera is like going on vacation — love the atmosphere and the calming effect it has on my well-being."</p>
+        <div class="rev-meta"><div class="rev-av">KW</div><div><div class="rev-name">Kristina Williams</div><div class="rev-date">September 2024 · Client</div></div></div>
+      </div>
+      <!-- Duplicate reviews for seamless loop -->
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Best service and prices. I love their facial and hair treatments — every visit is a true luxury escape."</p>
+        <div class="rev-meta"><div class="rev-av">KH</div><div><div class="rev-name">Khadije Hamad</div><div class="rev-date">April 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Claris and Analyn are the best for nails. Highly recommend — the attention to detail is outstanding."</p>
+        <div class="rev-meta"><div class="rev-av">FA</div><div><div class="rev-name">Farah Al Wazeri</div><div class="rev-date">May 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"المكان ممتاز ونظيف ومعاملتهم ممتازة — the place is excellent, clean, and the staff are wonderful."</p>
+        <div class="rev-meta"><div class="rev-av">SM</div><div><div class="rev-name">Shaikha Mubarak</div><div class="rev-date">June 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"الخدمة ممتازة — شكرا سعدية و دارليت. Exceptional service from the whole team!"</p>
+        <div class="rev-meta"><div class="rev-av">MA</div><div><div class="rev-name">Manal Aln3emi</div><div class="rev-date">June 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"The Moroccan Bath experience was truly divine — I've never felt so refreshed. Will absolutely return!"</p>
+        <div class="rev-meta"><div class="rev-av">NH</div><div><div class="rev-name">Noura Hassan</div><div class="rev-date">March 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Amazing nail art by the team here. The atmosphere is so relaxing, like a proper luxury spa. Love it!"</p>
+        <div class="rev-meta"><div class="rev-av">RA</div><div><div class="rev-name">Reem Al Mansouri</div><div class="rev-date">February 2024 · Google</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"This was the most incredible spa experience I've ever had. The treatments were incredible and fairly priced. Your therapists are amazing people."</p>
+        <div class="rev-meta"><div class="rev-av">JM</div><div><div class="rev-name">James Mitchell</div><div class="rev-date">October 2024 · Client</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="stars"><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg><svg class="star-ico" viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.9L12 17.8l-6.2 3.2L7 14.2 2 9.3l7-.9L12 2z"/></svg></div>
+        <p class="rev-text">"Walking through the doors at Riviera is like going on vacation — love the atmosphere and the calming effect it has on my well-being."</p>
+        <div class="rev-meta"><div class="rev-av">KW</div><div><div class="rev-name">Kristina Williams</div><div class="rev-date">September 2024 · Client</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <img class="cta-bg" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1400&q=80" alt="">
+  <div class="cta-content reveal">
+    <p class="sec-eyebrow" style="color:var(--gold-lt)">Begin Your Journey</p>
+    <h2 class="sec-title sec-title-w" style="margin-top:14px;margin-bottom:18px">Reserve Your Moment<br>of <em>Pure Bliss</em></h2>
+    <p class="body-text" style="color:rgba(255,255,255,.5);max-width:440px;margin:0 auto 36px;font-size:14px">Allow yourself to be whisked away to a world of tranquility. Our team awaits to guide your personal journey of renewal.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="showPage('booking')"><span>Book Appointment</span></button>
+      <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-outline" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3)">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /home -->
+
+<!-- ══════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════ -->
+<div class="page" id="pg-services">
+<section class="price-page">
+  <div style="margin-bottom:22px">
+    <button class="btn btn-ghost" onclick="showPage('home')" style="font-size:10px">← Back to Home</button>
+  </div>
+  <div class="sec-head" style="margin-bottom:36px">
+    <p class="sec-eyebrow">Full Price Menu</p>
+    <h2 class="sec-title">Services & <em>Pricing</em></h2>
+    <p class="body-text" style="max-width:500px;margin:14px auto 0;font-size:14px">Browse our complete treatment menu. Click <strong style="color:var(--gold);font-weight:400">+ Add</strong> on any service to add it to your booking cart.</p>
+  </div>
+  <div class="price-tabs">
+    <button class="price-tab active" onclick="setTab('face')">Face & Makeup</button>
+    <button class="price-tab" onclick="setTab('body')">Body & Massage</button>
+    <button class="price-tab" onclick="setTab('bath')">Moroccan Bath</button>
+    <button class="price-tab" onclick="setTab('nails')">Nails</button>
+    <button class="price-tab" onclick="setTab('hair')">Hair</button>
+    <button class="price-tab" onclick="setTab('wax')">Wax & Thread</button>
+  </div>
+
+  <!-- FACE -->
+  <div class="price-group active" id="tab-face">
+    <p class="price-section-title">Facials</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Description</th><th>Price</th></tr></thead><tbody>
+      <tr><td>HydraClean<span class="price-sub">Balances oily/congested skin, deep cleansing + soothing mask</span></td><td></td><td>د.إ 250 <button class="add-btn" onclick="addItem('HydraClean',250)">+ Add</button></td></tr>
+      <tr><td>Hydradermie Double Ionisation<span class="price-sub">Dual ionization to deliver nutrients deep into skin layers</span></td><td></td><td>د.إ 350 <button class="add-btn" onclick="addItem('Hydradermie Double Ionisation',350)">+ Add</button></td></tr>
+      <tr><td>Age Summum<span class="price-sub">Anti-aging facial, firms, lifts and reduces fine lines</span></td><td></td><td>د.إ 500 <button class="add-btn" onclick="addItem('Age Summum Facial',500)">+ Add</button></td></tr>
+      <tr><td>Deluxe Facial<span class="price-sub">HydraClean + massage + hydrating mask + luxury serums</span></td><td></td><td>د.إ 550 <button class="add-btn" onclick="addItem('Deluxe Facial',550)">+ Add</button></td></tr>
+    </tbody></table>
+    <div class="ornament">✦</div>
+    <p class="price-section-title">Makeup</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Description</th><th>Price</th></tr></thead><tbody>
+      <tr><td>Eyelash Fixing</td><td></td><td>د.إ 25 <button class="add-btn" onclick="addItem('Eyelash Fixing',25)">+ Add</button></td></tr>
+      <tr><td>Eyelash Application</td><td></td><td>د.إ 50 – 75 <button class="add-btn" onclick="addItem('Eyelash Application',60)">+ Add</button></td></tr>
+      <tr><td>Eyeliner</td><td></td><td>د.إ 25 <button class="add-btn" onclick="addItem('Eyeliner',25)">+ Add</button></td></tr>
+      <tr><td>Eye Makeup</td><td></td><td>د.إ 75 <button class="add-btn" onclick="addItem('Eye Makeup',75)">+ Add</button></td></tr>
+      <tr><td>Eye Makeup Special</td><td></td><td>د.إ 150 <button class="add-btn" onclick="addItem('Eye Makeup Special',150)">+ Add</button></td></tr>
+      <tr><td>Normal Makeup</td><td></td><td>د.إ 150 <button class="add-btn" onclick="addItem('Normal Makeup',150)">+ Add</button></td></tr>
+      <tr><td>Special Makeup</td><td></td><td>د.إ 300 <button class="add-btn" onclick="addItem('Special Makeup',300)">+ Add</button></td></tr>
+      <tr><td>Bridal Makeup<span class="price-sub">Timeless, radiant look for your wedding day</span></td><td></td><td>د.إ 750 <button class="add-btn" onclick="addItem('Bridal Makeup',750)">+ Add</button></td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- BODY -->
+  <div class="price-group" id="tab-body">
+    <p class="price-section-title">Massage & Body Treatments</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Duration</th><th>Price</th></tr></thead><tbody>
+      <tr><td>Spa Massage<span class="price-sub">Neck, back & shoulders — quick rejuvenation</span></td><td>30 min</td><td>د.إ 150 <button class="add-btn" onclick="addItem('Spa Massage (30min)',150)">+ Add</button></td></tr>
+      <tr><td>Back or Legs Massage<span class="price-sub">Targeted relief for back or legs</span></td><td>30 min</td><td>د.إ 150 <button class="add-btn" onclick="addItem('Back/Legs Massage',150)">+ Add</button></td></tr>
+      <tr><td>Full Body Massage<span class="price-sub">Calming strokes, eases tension & improves circulation</span></td><td>1 hr</td><td>د.إ 250 <button class="add-btn" onclick="addItem('Full Body Massage',250)">+ Add</button></td></tr>
+      <tr><td>Swedish Massage<span class="price-sub">Classic gentle technique, relaxation & circulation</span></td><td>1 hr</td><td>د.إ 250 <button class="add-btn" onclick="addItem('Swedish Massage',250)">+ Add</button></td></tr>
+      <tr><td>Relaxing Massage<span class="price-sub">Gentle strokes to calm nervous system</span></td><td>1 hr</td><td>د.إ 250 <button class="add-btn" onclick="addItem('Relaxing Massage',250)">+ Add</button></td></tr>
+      <tr><td>Deep Tissue Massage<span class="price-sub">Targets deeper muscle layers, chronic tension</span></td><td>1 hr</td><td>د.إ 350 <button class="add-btn" onclick="addItem('Deep Tissue Massage',350)">+ Add</button></td></tr>
+      <tr><td>Hot Stone Massage<span class="price-sub">Warm stones + massage, deeply relaxing</span></td><td>1 hr</td><td>د.إ 350 <button class="add-btn" onclick="addItem('Hot Stone Massage',350)">+ Add</button></td></tr>
+      <tr><td>Slimming Massage<span class="price-sub">Lymphatic drainage, targets areas of concern</span></td><td>1 hr</td><td>د.إ 350 <button class="add-btn" onclick="addItem('Slimming Massage',350)">+ Add</button></td></tr>
+      <tr><td>Slimming Massage + Mask<span class="price-sub">Slimming massage with detox & rejuvenation mask</span></td><td>1 hr</td><td>د.إ 500 <button class="add-btn" onclick="addItem('Slimming Massage + Mask',500)">+ Add</button></td></tr>
+      <tr><td>Body Whitening Scrub<span class="price-sub">Removes dead cells, brightens & smoothes skin</span></td><td></td><td>د.إ 350 <button class="add-btn" onclick="addItem('Body Whitening Scrub',350)">+ Add</button></td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- BATH -->
+  <div class="price-group" id="tab-bath">
+    <p class="price-section-title">Moroccan Bath — Hammam</p>
+    <p class="body-text" style="margin-bottom:28px;font-size:13px;color:var(--muted)">Each bath includes steam room session, full body exfoliation with traditional black soap, and a massage with argan oil.</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Highlights</th><th>Price</th></tr></thead><tbody>
+      <tr><td>Moroccan Bath Normal<span class="price-sub">Steam + black soap scrub (Beldi) + argan oil massage</span></td><td>Classic Hammam</td><td>د.إ 120 <button class="add-btn" onclick="addItem('Moroccan Bath Normal',120)">+ Add</button></td></tr>
+      <tr><td>Moroccan Bath Special<span class="price-sub">Enhanced ritual with premium products</span></td><td>Premium</td><td>د.إ 250 <button class="add-btn" onclick="addItem('Moroccan Bath Special',250)">+ Add</button></td></tr>
+      <tr><td>Moroccan Bath Zahrazat<span class="price-sub">Rose water steam + rose petal scrub + rose argan oil</span></td><td>Rose-infused</td><td>د.إ 270 <button class="add-btn" onclick="addItem('Moroccan Bath Zahrazat',270)">+ Add</button></td></tr>
+      <tr><td>Moroccan Bath Casablanca<span class="price-sub">Eucalyptus steam + eucalyptus & mint scrub + oil massage</span></td><td>Eucalyptus</td><td>د.إ 300 <button class="add-btn" onclick="addItem('Moroccan Bath Casablanca',300)">+ Add</button></td></tr>
+      <tr><td>Moroccan Bath Maleki<span class="price-sub">Steam + black soap + ghassoul clay scrub + essential oils</span></td><td>Royal Hammam</td><td>د.إ 350 <button class="add-btn" onclick="addItem('Moroccan Bath Maleki',350)">+ Add</button></td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- NAILS -->
+  <div class="price-group" id="tab-nails">
+    <p class="price-section-title">Nails</p>
+    <p class="body-text" style="margin-bottom:28px;font-size:13px;color:var(--muted)">Using Bandi, Artistic, and premium nail products. Prices vary by length — short / medium / long.</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Notes</th><th>Price</th></tr></thead><tbody>
+      <tr><td>Simple Manicure<span class="price-sub">Nail shaping, cuticle care & polish</span></td><td></td><td>From د.إ 35 <button class="add-btn" onclick="addItem('Simple Manicure',35)">+ Add</button></td></tr>
+      <tr><td>Gel Manicure<span class="price-sub">Long-lasting gel polish manicure</span></td><td></td><td>From د.إ 60 <button class="add-btn" onclick="addItem('Gel Manicure',60)">+ Add</button></td></tr>
+      <tr><td>Simple Pedicure<span class="price-sub">Foot soak, exfoliation, nail care & polish</span></td><td></td><td>From د.إ 50 <button class="add-btn" onclick="addItem('Simple Pedicure',50)">+ Add</button></td></tr>
+      <tr><td>Gel Pedicure<span class="price-sub">Gel polish pedicure</span></td><td></td><td>From د.إ 80 <button class="add-btn" onclick="addItem('Gel Pedicure',80)">+ Add</button></td></tr>
+      <tr><td>Paraffin Wax Hands<span class="price-sub">Deeply hydrating paraffin treatment</span></td><td></td><td>From د.إ 50 <button class="add-btn" onclick="addItem('Paraffin Wax Hands',50)">+ Add</button></td></tr>
+      <tr><td>Paraffin Wax Feet<span class="price-sub">Paraffin treatment for soft, supple feet</span></td><td></td><td>From د.إ 60 <button class="add-btn" onclick="addItem('Paraffin Wax Feet',60)">+ Add</button></td></tr>
+      <tr><td>Nail Art<span class="price-sub">Creative designs per nail or full set</span></td><td>Per nail</td><td>From د.إ 5 <button class="add-btn" onclick="addItem('Nail Art',5)">+ Add</button></td></tr>
+      <tr><td>Nail Extensions<span class="price-sub">Gel or acrylic nail extensions</span></td><td></td><td>From د.إ 120 <button class="add-btn" onclick="addItem('Nail Extensions',120)">+ Add</button></td></tr>
+      <tr><td>Manicure + Pedicure Combo</td><td>Best value</td><td>From د.إ 100 <button class="add-btn" onclick="addItem('Mani + Pedi Combo',100)">+ Add</button></td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- HAIR -->
+  <div class="price-group" id="tab-hair">
+    <p class="price-section-title">Hair</p>
+    <p class="body-text" style="margin-bottom:28px;font-size:13px;color:var(--muted)">Using Indola, Revlon, and Novell professional products. Prices vary by hair length.</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Notes</th><th>Price</th></tr></thead><tbody>
+      <tr><td>Bangs / Fringe</td><td></td><td>د.إ 20 <button class="add-btn" onclick="addItem('Bangs Trim',20)">+ Add</button></td></tr>
+      <tr><td>Kids Bangs</td><td></td><td>د.إ 15 <button class="add-btn" onclick="addItem('Kids Bangs',15)">+ Add</button></td></tr>
+      <tr><td>Trim<span class="price-sub">Light trim to remove split ends</span></td><td></td><td>د.إ 30 <button class="add-btn" onclick="addItem('Hair Trim',30)">+ Add</button></td></tr>
+      <tr><td>Kids Haircut</td><td></td><td>د.إ 40 <button class="add-btn" onclick="addItem('Kids Haircut',40)">+ Add</button></td></tr>
+      <tr><td>Ladies Haircut</td><td></td><td>د.إ 50 <button class="add-btn" onclick="addItem('Ladies Haircut',50)">+ Add</button></td></tr>
+      <tr><td>Blowdry<span class="price-sub">Short to Extra Long</span></td><td>by length</td><td>د.إ 60 – 150 <button class="add-btn" onclick="addItem('Blowdry',80)">+ Add</button></td></tr>
+      <tr><td>Hairstyle<span class="price-sub">Simple / Curls / Glam</span></td><td>by style</td><td>د.إ 150 – 300 <button class="add-btn" onclick="addItem('Hairstyle',180)">+ Add</button></td></tr>
+      <tr><td>Hot Oil Normal</td><td>by length</td><td>د.إ 70 – 150 <button class="add-btn" onclick="addItem('Hot Oil (Normal)',100)">+ Add</button></td></tr>
+      <tr><td>Hot Oil Special</td><td>by length</td><td>د.إ 100 – 200 <button class="add-btn" onclick="addItem('Hot Oil (Special)',140)">+ Add</button></td></tr>
+      <tr><td>Hair Color<span class="price-sub">Full color treatment</span></td><td>by length</td><td>د.إ 150 – 700 <button class="add-btn" onclick="addItem('Hair Color',200)">+ Add</button></td></tr>
+      <tr><td>Highlights<span class="price-sub">Full highlights</span></td><td>by length</td><td>د.إ 250 – 700 <button class="add-btn" onclick="addItem('Highlights',300)">+ Add</button></td></tr>
+      <tr><td>Keratin / Protein Treatment<span class="price-sub">Transformative smoothing treatment</span></td><td>by length</td><td>د.إ 1,500 – 3,000 <button class="add-btn" onclick="addItem('Keratin Treatment',1500)">+ Add</button></td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- WAX -->
+  <div class="price-group" id="tab-wax">
+    <p class="price-section-title">Wax & Thread</p>
+    <p class="body-text" style="margin-bottom:28px;font-size:13px;color:var(--muted)">Using premium Rica wax. Safe, effective, and long-lasting results.</p>
+    <table class="price-tbl"><thead><tr><th>Treatment</th><th>Method</th><th>Price</th></tr></thead><tbody>
+      <tr><td>Upper Lip</td><td>Wax / Thread</td><td>From د.إ 10 <button class="add-btn" onclick="addItem('Upper Lip',10)">+ Add</button></td></tr>
+      <tr><td>Upper Lip + Chin</td><td>Wax / Thread</td><td>From د.إ 30 <button class="add-btn" onclick="addItem('Upper Lip + Chin',30)">+ Add</button></td></tr>
+      <tr><td>Forehead</td><td>Wax / Thread</td><td>د.إ 15 <button class="add-btn" onclick="addItem('Forehead',15)">+ Add</button></td></tr>
+      <tr><td>Chin</td><td>Wax / Thread</td><td>د.إ 20 <button class="add-btn" onclick="addItem('Chin',20)">+ Add</button></td></tr>
+      <tr><td>Eyebrow Shaping<span class="price-sub">Expert brow shaping and trimming</span></td><td>Thread</td><td>د.إ 20 <button class="add-btn" onclick="addItem('Eyebrow Shaping',20)">+ Add</button></td></tr>
+      <tr><td>Eyebrow Color</td><td>Tint</td><td>د.إ 20 <button class="add-btn" onclick="addItem('Eyebrow Color',20)">+ Add</button></td></tr>
+      <tr><td>Full Face (no eyebrows)</td><td>Wax / Thread</td><td>د.إ 45 <button class="add-btn" onclick="addItem('Full Face (no brows)',45)">+ Add</button></td></tr>
+      <tr><td>Full Face (no neck)</td><td>Wax / Thread</td><td>د.إ 65 <button class="add-btn" onclick="addItem('Full Face (no neck)',65)">+ Add</button></td></tr>
+      <tr><td>Full Face + Neck</td><td>Wax / Thread</td><td>د.إ 85 <button class="add-btn" onclick="addItem('Full Face + Neck',85)">+ Add</button></td></tr>
+      <tr><td>Under Arms</td><td>Wax</td><td>د.إ 25 <button class="add-btn" onclick="addItem('Under Arms',25)">+ Add</button></td></tr>
+      <tr><td>Hands — Half / Full</td><td>Wax</td><td>د.إ 30 – 50 <button class="add-btn" onclick="addItem('Hands Wax',40)">+ Add</button></td></tr>
+      <tr><td>Legs — Half / Full</td><td>Wax</td><td>د.إ 50 – 70 <button class="add-btn" onclick="addItem('Legs Wax',60)">+ Add</button></td></tr>
+      <tr><td>Front / Back</td><td>Wax</td><td>د.إ 100 <button class="add-btn" onclick="addItem('Front/Back Wax',100)">+ Add</button></td></tr>
+      <tr><td>Full Body</td><td>Wax / Thread</td><td>د.إ 350 <button class="add-btn" onclick="addItem('Full Body Wax',350)">+ Add</button></td></tr>
+    </tbody></table>
+  </div>
+
+  <p class="price-note"><strong>Note:</strong> Prices marked "from" vary by hair length (short / medium / long / extra long) or treatment scope. Final price confirmed at appointment. All prices in AED.</p>
+
+  <div style="margin-top:48px;text-align:center">
+    <button class="btn btn-gold" onclick="showPage('booking')" style="padding:16px 52px;font-size:10px;letter-spacing:.25em"><span>Proceed to Booking →</span></button>
+  </div>
+</section>
+</div><!-- /services -->
+
+<!-- ══════════════════════════════════════
+     LOCATIONS PAGE
+══════════════════════════════════════ -->
+<div class="page" id="pg-locations">
+<section class="sec">
+  <div style="margin-bottom:22px">
+    <button class="btn btn-ghost" onclick="showPage('home')" style="font-size:10px">← Back to Home</button>
+  </div>
+  <div class="sec-head">
+    <p class="sec-eyebrow">Find Us</p>
+    <h2 class="sec-title">Our <em>Locations</em></h2>
+    <p class="body-text" style="max-width:520px;margin:14px auto 0;font-size:14px">Four locations across Ras Al Khaimah and Fujairah. Open daily — walk-ins welcome.</p>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-card reveal">
+      <div class="loc-tag">Ras Al Khaimah</div>
+      <div class="loc-city">Ras Al Khaimah</div>
+      <div class="loc-name">Riviera Spa Center</div>
+      <p class="loc-desc">Our flagship spa center offering the complete range of Riviera treatments in a luxurious setting.</p>
+      <div class="loc-rule"></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.45 4.33a1 1 0 01-.22 1.03l-1.69 1.69a16 16 0 006.28 6.28l1.69-1.69a1 1 0 011.03-.22l4.33 1.45a1 1 0 01.68.95V19a2 2 0 01-2 2A18 18 0 013 5z"/></svg><span><a href="tel:072362373">07 236 2373</a></span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>10:00 AM – 10:00 PM (Daily)</span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Ras Al Khaimah, UAE</span></div>
+      <div class="loc-actions">
+        <a href="tel:072362373" class="btn btn-gold" style="font-size:9.5px;padding:11px 20px"><span>Call Now</span></a>
+        <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-outline" style="font-size:9.5px;padding:10px 18px">WhatsApp</a>
+        <button class="btn btn-ghost" onclick="showPage('booking')" style="font-size:9.5px">Book Online <span class="arr">→</span></button>
+      </div>
+    </div>
+    <div class="loc-card reveal d1">
+      <div class="loc-tag">Ras Al Khaimah</div>
+      <div class="loc-city">Ras Al Khaimah</div>
+      <div class="loc-name">Riviera Salon</div>
+      <p class="loc-desc">Dedicated beauty salon offering hair, nails, makeup and waxing services in Ras Al Khaimah.</p>
+      <div class="loc-rule"></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.45 4.33a1 1 0 01-.22 1.03l-1.69 1.69a16 16 0 006.28 6.28l1.69-1.69a1 1 0 011.03-.22l4.33 1.45a1 1 0 01.68.95V19a2 2 0 01-2 2A18 18 0 013 5z"/></svg><span><a href="tel:072363335">07 236 3335</a></span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>10:00 AM – 10:00 PM (Daily)</span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Ras Al Khaimah, UAE</span></div>
+      <div class="loc-actions">
+        <a href="tel:072363335" class="btn btn-gold" style="font-size:9.5px;padding:11px 20px"><span>Call Now</span></a>
+        <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-outline" style="font-size:9.5px;padding:10px 18px">WhatsApp</a>
+        <button class="btn btn-ghost" onclick="showPage('booking')" style="font-size:9.5px">Book Online <span class="arr">→</span></button>
+      </div>
+    </div>
+    <div class="loc-card reveal d2">
+      <div class="loc-tag">Ras Al Khaimah</div>
+      <div class="loc-city">Ras Al Khaimah</div>
+      <div class="loc-name">Riviera Palace</div>
+      <p class="loc-desc">An elevated, full-service spa experience in the heart of Ras Al Khaimah. Our Palace branch.</p>
+      <div class="loc-rule"></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.45 4.33a1 1 0 01-.22 1.03l-1.69 1.69a16 16 0 006.28 6.28l1.69-1.69a1 1 0 011.03-.22l4.33 1.45a1 1 0 01.68.95V19a2 2 0 01-2 2A18 18 0 013 5z"/></svg><span><a href="tel:072356778">07 235 6778</a></span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>10:00 AM – 10:00 PM (Daily)</span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Ras Al Khaimah, UAE</span></div>
+      <div class="loc-actions">
+        <a href="tel:072356778" class="btn btn-gold" style="font-size:9.5px;padding:11px 20px"><span>Call Now</span></a>
+        <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-outline" style="font-size:9.5px;padding:10px 18px">WhatsApp</a>
+        <button class="btn btn-ghost" onclick="showPage('booking')" style="font-size:9.5px">Book Online <span class="arr">→</span></button>
+      </div>
+    </div>
+    <div class="loc-card reveal d3" style="border-color:rgba(201,151,62,.3)">
+      <div class="loc-tag" style="background:var(--ink2)">Fujairah</div>
+      <div class="loc-city">Fujairah</div>
+      <div class="loc-name">Riviera Salon</div>
+      <p class="loc-desc">Our Fujairah location offering the full Riviera treatment menu. Opens one hour earlier at 9 AM.</p>
+      <div class="loc-rule"></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.45 4.33a1 1 0 01-.22 1.03l-1.69 1.69a16 16 0 006.28 6.28l1.69-1.69a1 1 0 011.03-.22l4.33 1.45a1 1 0 01.68.95V19a2 2 0 01-2 2A18 18 0 013 5z"/></svg><span><a href="tel:092229066">09 222 9066</a></span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>9:00 AM – 10:00 PM (Daily)</span></div>
+      <div class="loc-detail"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Fujairah, UAE</span></div>
+      <div class="loc-actions">
+        <a href="tel:092229066" class="btn btn-gold" style="font-size:9.5px;padding:11px 20px"><span>Call Now</span></a>
+        <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-outline" style="font-size:9.5px;padding:10px 18px">WhatsApp</a>
+        <button class="btn btn-ghost" onclick="showPage('booking')" style="font-size:9.5px">Book Online <span class="arr">→</span></button>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:48px;background:var(--ink2);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;border-radius:var(--r)" class="reveal">
+    <div>
+      <p class="sec-eyebrow" style="justify-content:flex-start;color:var(--gold-lt)">Get In Touch</p>
+      <h3 style="font-family:var(--serif);font-size:26px;font-weight:300;color:#fff;margin:12px 0 8px">General Enquiries</h3>
+      <p style="font-size:13.5px;color:rgba(255,255,255,.38);line-height:1.85;font-weight:300">Reach us on WhatsApp for the fastest response, or call any location directly.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-gold" style="padding:15px 28px;font-size:9.5px"><span>+971 50 432 0216</span></a>
+      <a href="https://www.instagram.com/rivierabeauty/" target="_blank" class="btn btn-outline" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2);padding:14px 24px;font-size:9.5px">@rivierabeauty</a>
+    </div>
+  </div>
+</section>
+</div><!-- /locations -->
+
+<!-- ══════════════════════════════════════
+     BOOKING PAGE
+══════════════════════════════════════ -->
+<div class="page" id="pg-booking">
+<section class="sec">
+  <div style="margin-bottom:22px">
+    <button class="btn btn-ghost" onclick="showPage('home')" style="font-size:10px">← Back to Home</button>
+  </div>
+  <div class="sec-head" style="margin-bottom:44px">
+    <p class="sec-eyebrow">Reserve Your Visit</p>
+    <h2 class="sec-title">Book Your <em>Appointment</em></h2>
+    <p class="body-text" style="max-width:480px;margin:14px auto 0;font-size:14px">Fill in the form below and our team will confirm within a few hours. Or reach us instantly on WhatsApp.</p>
+  </div>
+  <div class="booking-wrap">
+    <div class="bk-cart" id="bkCart">
+      <div class="bk-cart-title">Selected Services</div>
+      <div id="bkItems"><p class="empty-cart-bk">No services added yet — <button onclick="showPage('services')" style="background:none;border:none;cursor:none;color:var(--gold);font-size:13px;font-family:var(--sans);text-decoration:underline;font-weight:300">browse Services & Prices</button> to add treatments.</p></div>
+      <div class="bk-total" id="bkTotal" style="display:none"><span>Estimated Total</span><span class="bk-total-amt" id="bkTotalAmt">د.إ 0</span></div>
+    </div>
+    <div id="bookForm">
+      <div class="form-grid">
+        <div class="fg"><label>First Name *</label><input type="text" id="fname" placeholder="Your first name"></div>
+        <div class="fg"><label>Last Name *</label><input type="text" id="lname" placeholder="Your last name"></div>
+        <div class="fg"><label>Phone Number *</label><input type="tel" id="phone" placeholder="+971 XX XXX XXXX"></div>
+        <div class="fg"><label>Email Address</label><input type="email" id="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Preferred Location *</label>
+          <select id="location">
+            <option value="">Select a location</option>
+            <option>Ras Al Khaimah — Riviera Spa Center (07 236 2373)</option>
+            <option>Ras Al Khaimah — Riviera Salon (07 236 3335)</option>
+            <option>Ras Al Khaimah — Riviera Palace (07 235 6778)</option>
+            <option>Fujairah — Riviera Salon (09 222 9066)</option>
+          </select>
+        </div>
+        <div class="fg"><label>Preferred Date *</label><input type="date" id="bdate"></div>
+        <div class="fg"><label>Preferred Time *</label>
+          <select id="btime">
+            <option value="">Select a time</option>
+            <option>9:00 AM</option><option>9:30 AM</option><option>10:00 AM</option><option>10:30 AM</option>
+            <option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option>
+            <option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option>
+            <option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option>
+            <option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option>
+            <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option>
+            <option>9:00 PM</option><option>9:30 PM</option>
+          </select>
+        </div>
+        <div class="fg"><label>Additional Service</label>
+          <select id="addService">
+            <option value="">None / Already selected above</option>
+            <option>Face — Facial Treatment</option>
+            <option>Face — Makeup</option>
+            <option>Body — Massage</option>
+            <option>Body — Moroccan Bath</option>
+            <option>Nails — Manicure</option>
+            <option>Nails — Pedicure</option>
+            <option>Hair — Cut & Style</option>
+            <option>Hair — Color / Highlights</option>
+            <option>Hair — Treatment</option>
+            <option>Wax & Threading</option>
+            <option>Multiple / Package</option>
+          </select>
+        </div>
+        <div class="fg full"><label>Additional Notes or Requests</label>
+          <textarea id="notes" placeholder="Any specific concerns, allergies, special requests, or service details..."></textarea>
+        </div>
+      </div>
+      <p class="form-note">By submitting, you agree our team will contact you to confirm your appointment. Walk-ins welcome at all 4 locations.</p>
+      <div class="form-err" id="formErr"></div>
+      <button class="btn btn-gold" onclick="submitBooking()" style="width:100%;padding:17px;font-size:10.5px;letter-spacing:.25em;justify-content:center"><span>Confirm Appointment Request</span></button>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <div class="success-ico">✦</div>
+      <h3>Booking Request Received</h3>
+      <p>Thank you for choosing Riviera Beauty Center. Our team will contact you shortly to confirm. You can also reach us directly via WhatsApp for immediate assistance.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="http://wa.me/+971504320216" target="_blank" class="btn btn-gold"><span>Chat on WhatsApp</span></a>
+        <button class="btn btn-outline" onclick="resetBooking()" style="padding:14px 28px">Book Another</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /booking -->
+
+<!-- ── FOOTER ── -->
+<footer id="site-footer">
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">RIVIERA<span class="dot">.</span></div>
+      <p class="ft-desc">Riviera Beauty Center is your exquisite escape designed for the complete rejuvenation of the modern woman. 4 locations across Ras Al Khaimah & Fujairah, UAE.</p>
+      <div class="ft-socials">
+        <a class="ft-soc" href="https://www.instagram.com/rivierabeauty/" target="blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.405a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+          </svg>
+        </a>
+        <a class="ft-soc" href="https://www.facebook.com/rivierabeauty" target="blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+        </a>
+        <a class="ft-soc" href="https://www.tiktok.com/@rivierabeautyy" target="blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.88-.27-1.85-.36-2.71-.07-1.27.39-2.29 1.53-2.5 2.85-.05.3-.06.61-.04.92.08 1.27.88 2.42 2.05 2.84.64.24 1.35.24 1.99.03 1.12-.37 1.96-1.43 2.05-2.62.04-1.05.02-2.1.02-3.15 0-4.03-.01-8.05.02-12.07z"/>
+          </svg>
+        </a>
+        <a class="ft-soc" href="http://wa.me/+971504320216" target="blank">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a onclick="showPage('services');setTab('face')">Face & Makeup</a></li>
+        <li><a onclick="showPage('services');setTab('body')">Body & Massage</a></li>
+        <li><a onclick="showPage('services');setTab('bath')">Moroccan Bath</a></li>
+        <li><a onclick="showPage('services');setTab('nails')">Nails</a></li>
+        <li><a onclick="showPage('services');setTab('hair')">Hair</a></li>
+        <li><a onclick="showPage('services');setTab('wax')">Wax & Thread</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('services')">Prices</a></li>
+        <li><a onclick="showPage('locations')">Locations</a></li>
+        <li><a onclick="showPage('booking')">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:072362373">RAK: 07 236 2373</a></li>
+        <li><a href="tel:072363335">RAK: 07 236 3335</a></li>
+        <li><a href="tel:072356778">RAK: 07 235 6778</a></li>
+        <li><a href="tel:092229066">Fujairah: 09 222 9066</a></li>
+        <li><a href="http://wa.me/+971504320216" target="_blank" style="color:var(--gold)">WhatsApp →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">© 2024 Riviera Beauty Center LLC. All rights reserved.</span>
+    <span class="ft-copy">Women's Spa · Ras Al Khaimah & Fujairah, UAE</span>
+  </div>
+</footer>
+
+<!-- ── FLOATING ELEMENTS ── -->
+<a href="http://wa.me/+971504320216" class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+// Security measures to prevent inspection and download
+(function() {
+  'use strict';
+  
+  // Disable right click context menu
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    return false;
+  });
+  
+  // Disable text selection
+  document.addEventListener('selectstart', function(e) {
+    e.preventDefault();
+    return false;
+  });
+  
+  // Disable drag and drop
+  document.addEventListener('dragstart', function(e) {
+    e.preventDefault();
+    return false;
+  });
+  
+  // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+  document.addEventListener('keydown', function(e) {
+    // F12
+    if (e.keyCode === 123) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl+Shift+I (DevTools)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl+Shift+J (Console)
+    if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl+U (View Source)
+    if (e.ctrlKey && e.keyCode === 85) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl+S (Save)
+    if (e.ctrlKey && e.keyCode === 83) {
+      e.preventDefault();
+      return false;
+    }
+    // Ctrl+P (Print)
+    if (e.ctrlKey && e.keyCode === 80) {
+      e.preventDefault();
+      return false;
+    }
+  });
+  
+  // Detect DevTools opening
+  let devtools = {open: false, orientation: null};
+  const threshold = 160;
+  
+  setInterval(function() {
+    if (window.outerHeight - window.innerHeight > threshold || 
+        window.outerWidth - window.innerWidth > threshold) {
+      if (!devtools.open) {
+        devtools.open = true;
+        document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Arial,sans-serif;color:#333;background:#fff"><h1>Access Denied</h1></div>';
+      }
+    } else {
+      devtools.open = false;
+    }
+  }, 500);
+  
+  // Disable copy paste
+  document.addEventListener('copy', function(e) {
+    e.preventDefault();
+    return false;
+  });
+  
+  document.addEventListener('paste', function(e) {
+    e.preventDefault();
+    return false;
+  });
+  
+  // Disable print
+  window.addEventListener('beforeprint', function(e) {
+    e.preventDefault();
+    return false;
+  });
+  
+  // Clear console on load
+  console.clear();
+  
+  // Anti-debugger
+  setInterval(function() {
+    debugger;
+  }, 100);
+  
+})();
+/* ── CART ── */
+let cart = [];
+let cartOpen = false;
+
+function addItem(name, price) {
+  const ex = cart.find(i => i.name === name);
+  if (ex) ex.qty++;
+  else cart.push({ name, price, qty: 1 });
+  syncCart();
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '✓ Added';
+  btn.style.background = '#27ae60';
+  btn.style.borderColor = '#27ae60';
+  btn.style.color = '#fff';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.borderColor = ''; btn.style.color = ''; }, 1400);
+}
+
+function removeItem(name) {
+  cart = cart.filter(i => i.name !== name);
+  syncCart();
+}
+
+function syncCart() {
+  renderBkCart();
+  renderDropCart();
+  const badge = document.getElementById('cartBadge');
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  badge.textContent = total > 99 ? '99+' : total;
+  badge.style.display = total > 0 ? 'flex' : 'none';
+}
+
+function renderDropCart() {
+  const body = document.getElementById('cartDropBody');
+  const foot = document.getElementById('cartDropFoot');
+  if (!cart.length) {
+    body.innerHTML = '<div class="cart-empty-msg">Your cart is empty</div>';
+    foot.style.display = 'none';
+    return;
+  }
+  let html = '', total = 0;
+  cart.forEach(i => {
+    total += i.price * i.qty;
+    html += `<div class="cart-drop-item">
+      <div><div class="cdi-name">${i.name}</div><div class="cdi-qty">×${i.qty}</div></div>
+      <div class="cdi-price">د.إ ${(i.price * i.qty).toLocaleString()}</div>
+    </div>`;
+  });
+  body.innerHTML = html;
+  document.getElementById('cartDropTot').textContent = `د.إ ${total.toLocaleString()}`;
+  foot.style.display = 'block';
+}
+
+function renderBkCart() {
+  const el = document.getElementById('bkItems');
+  const tot = document.getElementById('bkTotal');
+  const totA = document.getElementById('bkTotalAmt');
+  if (!cart.length) {
+    el.innerHTML = '<p class="empty-cart-bk">No services added yet — <button onclick="showPage(\'services\')" style="background:none;border:none;cursor:none;color:var(--gold);font-size:13px;font-family:var(--sans);text-decoration:underline;font-weight:300">browse Services & Prices</button> to add treatments.</p>';
+    tot.style.display = 'none';
+    return;
+  }
+  let html = '', total = 0;
+  cart.forEach(i => {
+    total += i.price * i.qty;
+    html += `<div class="bk-item">
+      <span class="bk-item-name">${i.name}${i.qty > 1 ? ` ×${i.qty}` : ''}</span>
+      <span style="display:flex;align-items:center;gap:6px">
+        <span class="bk-item-price">د.إ ${(i.price * i.qty).toLocaleString()}</span>
+        <button class="bk-item-rm" onclick="removeItem('${i.name.replace(/'/g,"\\'")}')">×</button>
+      </span>
+    </div>`;
+  });
+  el.innerHTML = html;
+  tot.style.display = 'flex';
+  totA.textContent = `د.إ ${total.toLocaleString()}`;
+}
+
+function toggleCart() {
+  cartOpen = !cartOpen;
+  document.getElementById('cartDrop').classList.toggle('open', cartOpen);
+  if (cartOpen) renderDropCart();
+}
+
+document.addEventListener('click', e => {
+  const wrap = document.querySelector('.cart-wrap');
+  if (wrap && !wrap.contains(e.target)) {
+    cartOpen = false;
+    document.getElementById('cartDrop').classList.remove('open');
+  }
+});
+
+/* ── TABS ── */
+function setTab(tab) {
+  document.querySelectorAll('.price-group').forEach(g => g.classList.remove('active'));
+  document.querySelectorAll('.price-tab').forEach(b => b.classList.remove('active'));
+  const g = document.getElementById('tab-' + tab);
+  if (g) g.classList.add('active');
+  const map = { face: 0, body: 1, bath: 2, nails: 3, hair: 4, wax: 5 };
+  const tabs = document.querySelectorAll('.price-tab');
+  if (map[tab] !== undefined && tabs[map[tab]]) tabs[map[tab]].classList.add('active');
+}
+
+/* ── BOOKING ── */
+function submitBooking() {
+  const err = document.getElementById('formErr');
+  const v = id => document.getElementById(id).value.trim();
+  if (!v('fname') || !v('lname')) { err.textContent = 'Please enter your full name.'; err.style.display = 'block'; return; }
+  if (!v('phone')) { err.textContent = 'Please enter your phone number.'; err.style.display = 'block'; return; }
+  if (!v('location')) { err.textContent = 'Please select your preferred location.'; err.style.display = 'block'; return; }
+  if (!v('bdate')) { err.textContent = 'Please select your preferred date.'; err.style.display = 'block'; return; }
+  if (!v('btime')) { err.textContent = 'Please select your preferred time.'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  document.getElementById('bookForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+  const svcList = cart.length ? cart.map(i => `${i.name}${i.qty > 1 ? ` ×${i.qty}` : ''} (د.إ${i.price * i.qty})`).join(', ') : v('addService') || 'Not specified';
+  const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  const msg = `Hello Riviera! I'd like to book an appointment.\n\nName: ${v('fname')} ${v('lname')}\nPhone: ${v('phone')}\nLocation: ${v('location')}\nDate: ${v('bdate')}\nTime: ${v('btime')}\nServices: ${svcList}${total ? `\nEstimated Total: د.إ${total.toLocaleString()}` : ''}${v('notes') ? `\nNotes: ${v('notes')}` : ''}`;
+  setTimeout(() => window.open('http://wa.me/+971504320216?text=' + encodeURIComponent(msg), '_blank'), 800);
+}
+
+function resetBooking() {
+  cart = []; syncCart();
+  document.getElementById('bookForm').style.display = 'block';
+  document.getElementById('successMsg').style.display = 'none';
+  ['fname','lname','phone','email','notes'].forEach(id => document.getElementById(id).value = '');
+  ['location','bdate','btime','addService'].forEach(id => { const el = document.getElementById(id); if(el) el.selectedIndex = 0; });
+}
+
+/* ── PAGE ROUTING ── */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('pg-' + id);
+  if (pg) pg.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('[data-page]').forEach(a => a.classList.remove('active'));
+  const lnk = document.querySelector(`[data-page="${id}"]`);
+  if (lnk) lnk.classList.add('active');
+  setTimeout(initReveals, 100);
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  document.getElementById('nav').classList.toggle('scrolled', s > 40);
+  document.getElementById('back-top').classList.toggle('show', s > 400);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = h > 0 ? (s / h * 100) + '%' : '0%';
+});
+
+/* ── MOBILE NAV ── */
+let mobOpen = false;
+function toggleMob() {
+  mobOpen = !mobOpen;
+  document.getElementById('mobNav').classList.toggle('open', mobOpen);
+  document.getElementById('ham').classList.toggle('open', mobOpen);
+}
+function closeMob() {
+  mobOpen = false;
+  document.getElementById('mobNav').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+}
+
+/* ── REVEALS ── */
+function initReveals() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+  document.querySelectorAll('.reveal:not(.vis)').forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', initReveals);
+
+/* ── DATE MIN ── */
+const bdate = document.getElementById('bdate');
+if (bdate) bdate.setAttribute('min', new Date().toISOString().split('T')[0]);
+
+/* ── INIT ── */
+syncCart();
+</script>
+</body>
+</html>
